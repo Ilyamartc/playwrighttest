@@ -1,9 +1,18 @@
-import { test, expect } from '@playwright/test';
-import { text } from 'stream/consumers';
+import { test, expect, Locator } from '@playwright/test';
+interface Elements {
+  locator: (page: Page) => Locator;
+  name: string;
+  text?: string;
+  attribute?: {
+    type: string;
+    value: string;
+  };
+}
 
 const elements = [
   {
-    locator: (page) => page.getByRole('link', { name: 'Playwright logo Playwright' }),
+    locator: (page: Page): Locator =>
+      page.getByRole('link', { name: 'Playwright logo Playwright' }),
     name: 'Playwright logo',
     text: 'Playwright',
     attribute: {
@@ -12,7 +21,7 @@ const elements = [
     },
   },
   {
-    locator: (page) => page.getByRole('link', { name: 'Docs' }),
+    locator: (page: Page): Locator => page.getByRole('link', { name: 'Docs' }),
     name: 'Docs',
     text: 'Docs',
     attribute: {
@@ -21,7 +30,7 @@ const elements = [
     },
   },
   {
-    locator: (page) => page.getByRole('link', { name: 'API' }),
+    locator: (page: Page): Locator => page.getByRole('link', { name: 'API' }),
     name: 'API',
     text: 'API',
     attribute: {
@@ -30,12 +39,12 @@ const elements = [
     },
   },
   {
-    locator: (page) => page.getByRole('button', { name: 'Node.js' }),
+    locator: (page: Page): Locator => page.getByRole('button', { name: 'Node.js' }),
     name: 'Node.js',
     text: 'Node.js',
   },
   {
-    locator: (page) => page.getByRole('link', { name: 'Community' }),
+    locator: (page: Page): Locator => page.getByRole('link', { name: 'Community' }),
     name: 'Community',
     text: 'Community',
     attribute: {
@@ -44,7 +53,7 @@ const elements = [
     },
   },
   {
-    locator: (page) => page.getByRole('link', { name: 'GitHub repository' }),
+    locator: (page: Page): Locator => page.getByRole('link', { name: 'GitHub repository' }),
     name: 'GitHub repository',
     attribute: {
       type: 'href',
@@ -52,7 +61,7 @@ const elements = [
     },
   },
   {
-    locator: (page) => page.getByRole('link', { name: 'Discord server' }),
+    locator: (page: Page): Locator => page.getByRole('link', { name: 'Discord server' }),
     name: 'Discord server',
     attribute: {
       type: 'href',
@@ -60,7 +69,8 @@ const elements = [
     },
   },
   {
-    locator: (page) => page.getByRole('button', { name: 'Switch between dark and light' }),
+    locator: (page: Page): Locator =>
+      page.getByRole('button', { name: 'Switch between dark and light' }),
     name: 'Switch between dark and light',
   },
 ];

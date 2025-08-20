@@ -1,7 +1,9 @@
 import { test, expect, Locator } from '@playwright/test';
+import { text } from 'stream/consumers';
 interface Elements {
   locator: (page: Page) => Locator;
   name: string;
+  page: any;
   text?: string;
   attribute?: {
     type: string;
@@ -73,6 +75,27 @@ const elements = [
       page.getByRole('button', { name: 'Switch between dark and light' }),
     name: 'Switch between dark and light',
   },
+  {
+    locator: (page: Page): Locator => page.getByLabel('Search'),
+    name: 'Search button',
+  },
+  {
+    locator: (page: Page): Locator =>
+      page.getByRole('heading', {
+        name: 'Playwright enables reliable end-to-end testing for modern web apps.',
+      }),
+    name: 'Title',
+    text: 'Playwright enables reliable end-to-end testing for modern web apps.',
+  },
+  {
+    locator: (page: Page): Locator => page.getByRole('link', { name: 'Get started' }),
+    name: 'Get started button',
+    text: 'Get started',
+    attribute: {
+      type: 'href',
+      value: '/docs/intro',
+    },
+  },
 ];
 test.describe('MainPageTests', () => {
   test.beforeEach(async ({ page }) => {
@@ -112,22 +135,5 @@ test.describe('MainPageTests', () => {
     await expect.soft(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     await page.getByLabel('dark mode').click();
     await expect.soft(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  });
-
-  test('Page name chacking', async ({ page }) => {
-    await expect
-      .soft(page.getByRole('heading', { name: 'Playwright enables reliable' }))
-      .toBeVisible();
-    await expect
-      .soft(page.getByRole('heading', { name: 'Playwright enables reliable' }))
-      .toContainText('Playwright enables reliable end-to-end testing for modern web apps.');
-  });
-
-  test('GetStarted button checking', async ({ page }) => {
-    await expect.soft(page.getByRole('link', { name: 'Get started' })).toBeVisible();
-    await expect.soft(page.getByRole('link', { name: 'Get started' })).toContainText('Get started');
-    await expect
-      .soft(page.getByRole('link', { name: 'Get started' }))
-      .toHaveAttribute('href', '/docs/intro');
   });
 });

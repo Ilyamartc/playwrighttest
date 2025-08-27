@@ -10,7 +10,7 @@ interface Elements {
     value: string;
   };
 }
-
+const lightmode = ['light', 'dark', 'system'];
 const elements = [
   {
     locator: (page: Page): Locator =>
@@ -136,4 +136,22 @@ test.describe('MainPageTests', () => {
     await page.getByLabel('dark mode').click();
     await expect.soft(page.locator('html')).toHaveAttribute('data-theme', 'light');
   });
+  lightmode.forEach((value) => {
+    test(`Проверка стилей активного ${value} мода`, async ({ page }) => {
+      await page.evaluate((value) => {
+        document.querySelector('html')?.setAttribute('data-theme', 'value');
+      }, value);
+      await expect(page).toHaveScreenshot('pageWith${value}.png');
+    });
+  });
+  const modes = ['system', 'dark', 'light'];
+
+  for (const mode of modes) {
+    test(`Проверка стилей активного ${mode}`, async ({ page }) => {
+      await page.evaluate((val) => {
+        document.querySelector('html').setAttribute('data-theme', val);
+      }, mode);
+      await expect(page).toHaveScreenshot(`page-with-value-${mode}-chromium-win32.png`);
+    });
+  }
 });
